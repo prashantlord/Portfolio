@@ -5,6 +5,20 @@
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Prashant Shrestha</title>
+    <script>
+      (function () {
+        try {
+          var storedTheme = localStorage.getItem("theme");
+          var shouldUseDark = storedTheme ? storedTheme === "dark" : true;
+
+          document.documentElement.classList.toggle("dark", shouldUseDark);
+
+          if (!storedTheme) {
+            localStorage.setItem("theme", "dark");
+          }
+        } catch {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

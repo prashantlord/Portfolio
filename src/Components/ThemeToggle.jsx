@@ -2,29 +2,27 @@ import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 import { cn } from "../lib/utils";
 
-function themeToggle() {
-  const [isDarkMode, setIsDarkmode] = useState(true);
+function ThemeToggle() {
+  const [isDarkMode, setIsDarkMode] = useState(true);
+
   useEffect(() => {
     const storedTheme = localStorage.getItem("theme");
-    if (storedTheme === "dark") {
-      setIsDarkmode(true);
-      document.documentElement.classList.add("dark");
-    } else {
-      setIsDarkmode(false);
-      document.documentElement.classList.remove("dark");
+    const shouldUseDark = storedTheme ? storedTheme === "dark" : true;
+
+    setIsDarkMode(shouldUseDark);
+    document.documentElement.classList.toggle("dark", shouldUseDark);
+
+    if (!storedTheme) {
+      localStorage.setItem("theme", "dark");
     }
   }, []);
 
   function toggleTheme() {
-    if (isDarkMode) {
-      document.documentElement.classList.remove("dark");
-      localStorage.setItem("theme", "light");
-      setIsDarkmode(false);
-    } else {
-      document.documentElement.classList.add("dark");
-      localStorage.setItem("theme", "dark");
-      setIsDarkmode(true);
-    }
+    const nextIsDarkMode = !isDarkMode;
+
+    setIsDarkMode(nextIsDarkMode);
+    document.documentElement.classList.toggle("dark", nextIsDarkMode);
+    localStorage.setItem("theme", nextIsDarkMode ? "dark" : "light");
   }
 
   return (
@@ -38,10 +36,10 @@ function themeToggle() {
       {isDarkMode ? (
         <Sun className=" h-6 w-6 text-yellow-300" />
       ) : (
-        <Moon h-6 w-6 text-blue-900 />
+        <Moon className="h-6 w-6 text-blue-900" />
       )}
     </button>
   );
 }
 
-export default themeToggle;
+export default ThemeToggle;
