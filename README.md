@@ -1,13 +1,15 @@
-# React + Vite
+# Prashant Shrestha, portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React 19, Vite and Tailwind CSS v4.
 
-Currently, two official plugins are available:
+    npm install
+    npm run dev       # local dev server
+    npm run build     # production build in dist/
+    npm run preview   # serve the production build
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Where things are
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-# React-Tailwind_Portfolio
+- `src/index.css`: colors, fonts and the custom shapes (stair cuts, arrow cuts, outline, mountain edge)
+- `src/components/Projects.jsx`: edit the project cards in the `projects` array
+- `src/components/Stack.jsx`: edit the stack rows in the `rows` array
+- `src/components/Background.jsx`: the pixel-dithered gradient canvas

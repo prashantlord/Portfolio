@@ -1,18 +1,23 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
-import Home from "./Pages/Home";
-import NotFound from "./Pages/NotFount";
+import Background from './components/Background'
+import Header from './components/Header'
+import Hero from './components/Hero'
+import Projects from './components/Projects'
+import Stack from './components/Stack'
+import Contact from './components/Contact'
+import Footer from './components/Footer'
 
-function App() {
+export default function App() {
   return (
     <>
-      <BrowserRouter>
-        <Routes>
-          <Route index element={<Home />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
+      <Background />
+      <Header />
+      <main id="top">
+        <Hero />
+        <Projects />
+        <Stack />
+        <Contact />
+      </main>
+      <Footer />
     </>
-  );
+  )
 }
-
-export default App;
